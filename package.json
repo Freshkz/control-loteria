@@ -1,26 +1,23 @@
 {
   "name": "control-loteria",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
-  "description": "Controla cartones de Loto 5 Plus y Telekino/Rekino contra los resultados del sorteo.",
+  "description": "Cargá la jugada y la página te dice si ganó, con los resultados oficiales de Loto 5 Plus y Telekino/Rekino.",
   "scripts": {
     "dev": "vite",
     "dev:celu": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
-    "deploy": "node scripts/deploy.mjs",
-    "test": "node --test \"tests/**/*.test.js\""
+    "test": "node --test \"tests/**/*.test.js\"",
+    "results": "cd scraper && python -m lottery_scraper"
   },
   "dependencies": {
-    "@fresh/ui": "file:../Fresh Design System/packages/fresh-ui",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
     "@vitejs/plugin-react": "^6.1.2",
-    "tailwindcss": "^4.3.3",
     "vite": "^8.3.4"
   }
 }

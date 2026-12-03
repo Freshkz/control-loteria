@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Control Lotería — estética cómic (misma línea que Guardin' the Noobs).
+   Todo sale de las variables de :root. --accent cambia según el juego elegido.
+   ========================================================================== */
+
+:root {
+  --ink: #070b1a;
+  --bg: #0b1230;
+  --panel: #14225a;
+  --panel-2: #1c2f72;
+  --text: #eef4ff;
+  --text-muted: #9fb3e0;
+  --yellow: #ffd60a;
+  --blue: #1f6fff;
+  --pink: #ff4fa3;
+  --ok: #3ce8a0;
+  --danger: #ff3b4e;
+  --accent: var(--yellow);
+
+  --radius: 14px;
+  --outline: 3px;
+  --shadow: 5px 5px 0 var(--ink);
+  --font-display: "Bangers", Impact, "Arial Black", sans-serif;
+  --font-ui: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+::selection { background: var(--yellow); color: var(--ink); }
+
+/* ---------- Fondo: resplandor del color del juego + estrellas ---------- */
+.app { position: relative; max-width: 1180px; margin: 0 auto; padding: 14px 18px 48px; }
+.app::before, .app::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.app::before {
+  background:
+    radial-gradient(1000px 520px at 10% -10%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 65%),
+    radial-gradient(900px 600px at 105% 8%, #4b1d8a55, transparent 60%),
+    radial-gradient(800px 500px at 50% 115%, #0f3a8a66, transparent 60%),
+    linear-gradient(180deg, #0b1230 0%, #060a1c 100%);
+  transition: background 0.6s;
+}
+.app::after {
+  inset: -240px;
+  background-image:
+    radial-gradient(1.2px 1.2px at 23px 41px, #fff, transparent),
+    radial-gradient(1px 1px at 137px 83px, #ffffffb0, transparent),
+    radial-gradient(1.5px 1.5px at 71px 163px, #fff, transparent),
+    radial-gradient(1px 1px at 181px 17px, #ffffff90, transparent),
+    radial-gradient(1.3px 1.3px at 211px 131px, #ffffffc0, transparent),
+    radial-gradient(1px 1px at 97px 229px, #ffffff80, transparent);
+  background-size: 240px 240px;
+  opacity: 0.7;
+  will-change: transform;
+  animation: stars-drift 120s linear infinite, stars-twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes stars-drift { to { transform: translate3d(240px, 240px, 0); } }
+@keyframes stars-twinkle { from { opacity: 0.45; } to { opacity: 0.8; } }
+
+/* ---------- Tipografía ---------- */
+.display {
+  font-family: var(--font-display);
+  letter-spacing: 1px;
+  line-height: 0.95;
+  color: var(--accent);
+  text-shadow: 3px 3px 0 var(--ink);
+  -webkit-text-stroke: 1px var(--ink);
+}
+.eyebrow {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--blue);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 1.2px;
+  transform: rotate(-2deg);
+}
+.muted { color: var(--text-muted); }
+.ui { font-family: var(--font-ui); font-weight: 700; letter-spacing: 0.3px; }
+
+/* ---------- Paneles de cómic: borde grueso + puntos de trama ---------- */
+.panel {
+  position: relative;
+  padding: 20px;
+  border: var(--outline) solid var(--ink);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff14 1px, transparent 1.5px) 0 0 / 10px 10px,
+    linear-gradient(160deg, var(--panel-2), var(--panel));
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Botones cómic: la sombra se "aplasta" al tocar ---------- */
+.btn {
+  --btn-bg: var(--panel-2);
+  --btn-fg: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 9px 16px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.14s var(--ease-pop), box-shadow 0.14s, filter 0.15s;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); filter: brightness(1.08); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn:focus-visible, .ball-btn:focus-visible, .input:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.btn-primary { --btn-bg: var(--accent); --btn-fg: var(--ink); }
+.btn-ghost { --btn-bg: transparent; box-shadow: none; border-color: transparent; }
+.btn-ghost:hover { box-shadow: none; background: #ffffff12; }
+.btn-danger { --btn-bg: var(--danger); }
+.btn-sm { min-height: 34px; padding: 5px 11px; font-size: 15px; }
+
+/* ---------- Inputs ---------- */
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: var(--outline) solid var(--ink);
+  border-radius: 10px;
+  background: #0a1440;
+  color: var(--text);
+  font-size: 17px;
+}
+.input::placeholder { color: #7f93c4; }
+.label { display: block; margin-bottom: 6px; font-family: var(--font-ui); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

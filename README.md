@@ -1,47 +1,49 @@
 # Control Lotería
 
-Controla tus cartones de **Loto 5 Plus** y **Telekino / Rekino** contra los números del sorteo.
-Cargás los cartones una sola vez; en cada sorteo cargás los números que salieron y la app marca
-los aciertos y avisa si hay premio.
+**https://freshkz.github.io/control-loteria/**
 
-## Requisitos
-- Node.js 20 o superior.
-- El repo hermano `../Fresh Design System` (identidad visual).
+Cargás los números que jugaste (Loto 5 Plus o Telekino/Rekino) y la página te dice si ganaste
+y cuánto, comparando con los **resultados oficiales**, que se actualizan solos.
 
-## Instalar y usar (PowerShell)
+## Cómo funciona
+```
+Sitios oficiales ──► robot (scraper/, GitHub Actions cada 3 h) ──► public/data/results.json
+                                                                        │
+Celular / PC ──► página (React) ── lee results.json + jugadas guardadas en el navegador
+```
+- **Loto 5 Plus**: Lotería de la Ciudad (`loto5.loteriadelaciudad.gob.ar`, datos de `includes/resultados-data.php`).
+- **Telekino / Rekino**: `telekino.com.ar/Resultados` (números, premios, premios por Nº de cartón, caducidad).
+- Las jugadas quedan en el navegador de cada dispositivo (no se suben a ningún lado).
+
+## Desarrollo (PowerShell)
 ```powershell
-cd "C:\Proyectos\Control Loteria"
 npm install
-npm run dev        # abrir http://localhost:5173
-npm run dev:celu   # igual, pero accesible desde el celular en la misma red Wi-Fi
-npm test           # tests del comparador
-npm run build      # versión para publicar (carpeta dist/)
+npm run dev          # http://localhost:5173
+npm run dev:celu     # accesible desde el celular en la misma Wi-Fi
+npm test             # tests del motor de control
+npm run results      # correr el robot a mano (Python 3.10+, sin dependencias)
+cd scraper; python -m unittest discover -s tests -t .   # tests del robot
 ```
-
-No necesita `.env`: por ahora no hay claves ni servicios externos.
-
-## Publicar (GitHub Pages)
-Está en **https://freshkz.github.io/control-loteria/**. Para subir cambios:
-```powershell
-npm run deploy     # compila y publica dist/ en la rama gh-pages
-```
-Se compila en esta PC (no con GitHub Actions) porque `@fresh/ui` vive en la carpeta hermana.
-
-En el celular: abrir el link → menú del navegador → **Agregar a pantalla de inicio**.
+Publicar = `git push` a `main` (GitHub Actions compila y publica). El robot también puede
+lanzarse a mano desde la pestaña **Actions → Resultados y publicación → Run workflow**.
 
 ## Estructura
 ```
 src/
-  config/games.js     reglas de cada juego (rango, cantidad, aciertos que cobran) — sumar juegos acá
-  core/               lógica pura: comparador y utilidades de números (con tests)
-  storage/storage.js  dónde se guardan los datos (hoy: el navegador)
-  hooks/              estado de la app conectado al storage
-  components/         piezas reutilizables (grilla de números, fichas)
-  features/           pantallas por tema: cartones, resultados, control
-tests/                tests de node:test
+  config/        juegos (reglas, colores) y textos del sitio
+  core/          motor de control (puro, con tests)
+  services/      lectura de resultados (results.json)
+  storage/       jugadas guardadas (localStorage, reemplazable por una API)
+  hooks/ components/ features/   interfaz
+  styles/        tema cómic (variables CSS) y componentes
+scraper/
+  lottery_scraper/sources/   un conector por juego (sumar juegos acá)
+  tests/                     tests con páginas oficiales guardadas
+public/data/results.json     resultados que publica el robot
 ```
 
-## Importante
-- Los datos se guardan **en el navegador de cada dispositivo** (si cargás en la PC, no aparecen en el celular).
-- Rekino con 14 aciertos se marca como "posible premio": cobra solo si nadie acertó 15.
-- La app ayuda a controlar; el premio oficial lo confirma la lotería o la agencia.
+## Sumar un juego
+1. `scraper/lottery_scraper/sources/<juego>.py` con `fetch_draws(known)` y registrarlo en `__main__.py`.
+2. Entrada en `src/config/games.js` (cantidad de números, rango, sorteos).
+
+Ante cualquier diferencia, vale el extracto oficial. Jugá con responsabilidad · +18.

@@ -1,37 +1,22 @@
-// Único punto de acceso a los datos guardados.
-// Hoy: localStorage del navegador (los datos quedan en ESE dispositivo).
-// TODO(escala): para compartir cartones entre la PC y los celulares, reemplazar estas funciones
-// por llamadas a una API (ej. Cloudflare Worker + D1). La UI no cambia porque solo usa esta interfaz.
+// Jugadas guardadas en el navegador de cada dispositivo.
+// TODO(escala): para compartir jugadas entre celulares, reemplazar por una API con cuentas.
+// La UI solo usa loadJugadas/saveJugadas, así que el cambio queda acá.
 
-const KEY = "control-loteria:v1";
+const KEY = "control-loteria:v2";
+const LEGACY_KEY = "control-loteria:v1"; // versión anterior (cartones con "label")
 
-function readAll() {
+/** @returns {{id:string, gameId:string, owner:string, numbers:number[], carton?:string}[]} */
+export function loadJugadas() {
   try {
-    const data = JSON.parse(localStorage.getItem(KEY));
-    return { tickets: data?.tickets ?? [], results: data?.results ?? {} };
+    const saved = localStorage.getItem(KEY);
+    if (saved) return JSON.parse(saved);
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY));
+    return (legacy?.tickets ?? []).map((t) => ({ id: t.id, gameId: t.gameId, owner: t.label, numbers: t.numbers }));
   } catch {
-    return { tickets: [], results: {} };
+    return [];
   }
 }
 
-function writeAll(data) {
-  localStorage.setItem(KEY, JSON.stringify(data));
-}
-
-/** @returns {{id:string, gameId:string, label:string, numbers:number[]}[]} */
-export function loadTickets() {
-  return readAll().tickets;
-}
-
-export function saveTickets(tickets) {
-  writeAll({ ...readAll(), tickets });
-}
-
-/** @returns {Record<string, Record<string, number[]>>} resultados por juego y por sorteo */
-export function loadResults() {
-  return readAll().results;
-}
-
-export function saveResults(results) {
-  writeAll({ ...readAll(), results });
+export function saveJugadas(jugadas) {
+  localStorage.setItem(KEY, JSON.stringify(jugadas));
 }

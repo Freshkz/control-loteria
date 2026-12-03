@@ -1,0 +1,94 @@
+# Robot de resultados + publicación de la página.
+# - Cada 3 horas busca resultados oficiales nuevos (scraper/) y, si hay, los guarda y republica.
+# - En cada push a main compila y publica la página en GitHub Pages.
+# Si una fuente falla, el run queda en rojo (GitHub avisa por mail) pero se publica lo que sí se obtuvo.
+name: Resultados y publicación
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: resultados
+  cancel-in-progress: false
+
+jobs:
+  actualizar-y-publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests del robot
+        working-directory: scraper
+        run: python -m unittest discover -s tests -t .
+
+      - name: Buscar resultados oficiales
+        id: scrape
+        continue-on-error: true
+        working-directory: scraper
+        run: python -m lottery_scraper
+
+      - name: Guardar resultados nuevos
+        id: save
+        run: |
+          if git diff --quiet -- public/data/results.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/results.json
+            git commit -m "Resultados actualizados"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Decidir si hay que publicar
+        id: gate
+        run: echo "publish=${{ github.event_name != 'schedule' || steps.save.outputs.changed == 'true' }}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Compilar
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.publish == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          path: dist
+
+      - name: Publicar
+        id: deploy
+        if: steps.gate.outputs.publish == 'true'
+        uses: actions/deploy-pages@v4
+
+      - name: Avisar si falló la búsqueda de resultados
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "::error::Falló al menos una fuente de resultados. Revisar el paso 'Buscar resultados oficiales'."
+          exit 1

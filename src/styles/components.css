@@ -1,0 +1,135 @@
+/* ---------- Cabecera ---------- */
+.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand-ball { width: 46px; height: 46px; animation: brand-spin 8s linear infinite; }
+.brand-title { font-size: clamp(26px, 6vw, 38px); }
+.brand-sub { display: block; font-family: var(--font-display); font-size: 13px; letter-spacing: 2px; color: var(--text); text-shadow: 2px 2px 0 var(--ink); }
+@keyframes brand-spin { to { transform: rotate(360deg); } }
+
+.tabs { display: flex; gap: 10px; }
+.tab[aria-current="page"] { --btn-bg: var(--accent); --btn-fg: var(--ink); transform: rotate(-1.5deg); }
+
+/* ---------- Bolillas ---------- */
+.balls { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.ball {
+  --ball-color: #f4f6ff;
+  --size: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border: var(--outline) solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff 0 14%, var(--ball-color) 45%, color-mix(in srgb, var(--ball-color) 70%, #000) 100%);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: calc(var(--size) * 0.46);
+  letter-spacing: 0.5px;
+}
+.ball-sm { --size: 36px; }
+.ball-drawn { --ball-color: var(--accent); }
+.ball-hit { --ball-color: var(--ok); animation: ball-glow 1.6s ease-in-out infinite; }
+.ball-miss { --ball-color: #3a4675; background: #3a4675; color: #e6ecff; box-shadow: 2px 2px 0 var(--ink); }
+.ball-drop { animation: ball-drop 0.6s var(--ease-pop) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.ball-hit.ball-drop { animation: ball-drop 0.6s var(--ease-pop) both, ball-glow 1.6s ease-in-out 0.8s infinite; animation-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms + 600ms); }
+@keyframes ball-drop {
+  0% { transform: translateY(-40px) scale(0.4) rotate(-90deg); opacity: 0; }
+  70% { transform: translateY(4px) scale(1.08) rotate(8deg); opacity: 1; }
+  100% { transform: none; }
+}
+@keyframes ball-glow {
+  0%, 100% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); }
+  50% { box-shadow: 3px 3px 0 var(--ink), 0 0 0 7px transparent; }
+}
+
+/* Grilla para elegir números */
+.picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+.ball-btn { padding: 0; cursor: pointer; justify-self: center; transition: transform 0.15s var(--ease-pop), filter 0.15s; }
+.ball-btn:hover { transform: scale(1.08) rotate(-4deg); }
+.ball-btn[aria-pressed="false"] { background: #2a3a80; color: var(--text); box-shadow: 2px 2px 0 var(--ink); }
+.ball-btn[aria-pressed="true"] { --ball-color: var(--accent); animation: ball-pick 0.35s var(--ease-pop); }
+.ball-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+@keyframes ball-pick { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+
+/* ---------- Último sorteo ---------- */
+.hero { display: grid; gap: 16px; margin-bottom: 26px; overflow: hidden; }
+.hero-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.hero-title { font-size: clamp(34px, 7vw, 54px); margin-top: 10px; }
+.hero-part { display: grid; gap: 8px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+.hero-meta a { color: var(--accent); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 999px; background: #0a1440; font-family: var(--font-ui); font-weight: 700; }
+
+/* ---------- Jugadas ---------- */
+.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.section-title { font-size: clamp(32px, 6vw, 44px); color: var(--text); }
+.jugadas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); padding: 0; margin: 0; list-style: none; }
+.card { display: grid; align-content: start; gap: 14px; animation: card-in 0.45s var(--ease-pop) both; }
+.card-won { border-color: var(--ink); background:
+    radial-gradient(circle at 1px 1px, #ffffff18 1px, transparent 1.5px) 0 0 / 10px 10px,
+    linear-gradient(160deg, #146b53, #0f3d4f); }
+.card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.card-owner { font-size: 30px; color: var(--text); }
+.card-part { display: grid; gap: 8px; }
+.card-part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.result-pill { padding: 3px 10px; border: 2px solid var(--ink); border-radius: 8px; font-family: var(--font-ui); font-weight: 800; font-size: 16px; text-transform: uppercase; box-shadow: 2px 2px 0 var(--ink); }
+.result-pill[data-win="true"] { background: var(--ok); color: var(--ink); }
+.result-pill[data-win="false"] { background: #2a3a80; }
+.card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.select { min-height: 38px; padding: 4px 10px; border: 2px solid var(--ink); border-radius: 8px; background: #0a1440; font-family: var(--font-ui); font-weight: 700; }
+@keyframes card-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+
+/* Estallido de premio */
+.burst { position: relative; display: grid; place-items: center; justify-self: center; width: min(100%, 300px); aspect-ratio: 1.6; animation: burst-in 0.7s var(--ease-pop) both; }
+.burst svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: burst-spin 14s linear infinite; filter: drop-shadow(4px 4px 0 var(--ink)); }
+.burst-text { position: relative; text-align: center; color: var(--ink); text-shadow: none; -webkit-text-stroke: 0; }
+.burst-title { font-family: var(--font-display); font-size: 38px; line-height: 1; }
+.burst-amount { font-family: var(--font-display); font-size: 26px; letter-spacing: 0.5px; }
+@keyframes burst-in { 0% { transform: scale(0) rotate(-25deg); } 100% { transform: none; } }
+@keyframes burst-spin { 50% { transform: rotate(6deg) scale(1.04); } }
+
+/* Confeti */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
+.confetti i {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 10px;
+  height: 16px;
+  border: 2px solid var(--ink);
+  background: var(--c);
+  animation: confetti-fall var(--d) cubic-bezier(0.25, 0.6, 0.4, 1) var(--delay) forwards;
+}
+@keyframes confetti-fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--r)); } }
+
+/* ---------- Formulario ---------- */
+.form { display: grid; gap: 18px; margin-bottom: 26px; animation: card-in 0.4s var(--ease-pop) both; }
+.owners { display: flex; flex-wrap: wrap; gap: 8px; }
+.owner-chip[aria-pressed="true"] { --btn-bg: var(--accent); --btn-fg: var(--ink); }
+.picker-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.counter { font-family: var(--font-display); font-size: 22px; }
+.counter[data-full="true"] { color: var(--ok); }
+.preview { padding: 14px; border: 2px dashed #ffffff40; border-radius: 12px; display: grid; gap: 10px; }
+.error { color: #ff8b97; font-weight: 600; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* ---------- Estados vacíos / carga ---------- */
+.empty { display: grid; justify-items: center; gap: 10px; padding: 34px 20px; text-align: center; }
+.empty-ball { width: 84px; height: 84px; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(8deg); } }
+.skeleton { height: 46px; border-radius: 50%; width: 46px; background: #ffffff18; animation: pulse 1s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: 0.4; } }
+
+.footer { margin-top: 36px; text-align: center; font-size: 14px; }
+
+@media (max-width: 560px) {
+  .app { padding: 12px 12px 40px; }
+  .panel { padding: 16px; }
+  .ball { --size: 40px; }
+  .ball-sm { --size: 34px; }
+  .balls { gap: 6px; }
+  .tabs { width: 100%; }
+  .tabs .btn { flex: 1; }
+}

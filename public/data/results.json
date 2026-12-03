@@ -1,0 +1,391 @@
+{
+ "updatedAt": "2026-12-03T01:45:33+00:00",
+ "games": {
+  "loto5plus": {
+   "draws": [
+    {
+     "sorteo": 1472,
+     "date": "2026-11-28",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        20,
+        24,
+        29,
+        34,
+        36
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 0,
+         "perWinner": 0,
+         "pool": 50000000
+        },
+        {
+         "hits": 4,
+         "winners": 5,
+         "perWinner": 828846,
+         "pool": 4144230
+        },
+        {
+         "hits": 3,
+         "winners": 248,
+         "perWinner": 15875,
+         "pool": 3937018
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1472.pdf"
+     }
+    },
+    {
+     "sorteo": 1471,
+     "date": "2026-11-21",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        3,
+        8,
+        12,
+        18,
+        33
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 1,
+         "perWinner": 35000000,
+         "pool": 35000000
+        },
+        {
+         "hits": 4,
+         "winners": 21,
+         "perWinner": 206126,
+         "pool": 4328640
+        },
+        {
+         "hits": 3,
+         "winners": 841,
+         "perWinner": 4890,
+         "pool": 4112208
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1471.pdf"
+     }
+    },
+    {
+     "sorteo": 1470,
+     "date": "2026-11-14",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        18,
+        23,
+        24,
+        28,
+        30
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 0,
+         "perWinner": 0,
+         "pool": 35000000
+        },
+        {
+         "hits": 4,
+         "winners": 6,
+         "perWinner": 703440,
+         "pool": 4220640
+        },
+        {
+         "hits": 3,
+         "winners": 394,
+         "perWinner": 10177,
+         "pool": 4009608
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1470.pdf"
+     }
+    },
+    {
+     "sorteo": 1469,
+     "date": "2026-11-07",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        6,
+        9,
+        21,
+        22,
+        33
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 1,
+         "perWinner": 227149380,
+         "pool": 227149380
+        },
+        {
+         "hits": 4,
+         "winners": 22,
+         "perWinner": 252720,
+         "pool": 5559840
+        },
+        {
+         "hits": 3,
+         "winners": 868,
+         "perWinner": 6085,
+         "pool": 5281848
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/export_pdf.php?sorteo=1469"
+     }
+    },
+    {
+     "sorteo": 1468,
+     "date": "2026-10-31",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        2,
+        7,
+        11,
+        17,
+        36
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 0,
+         "perWinner": 0,
+         "pool": 210469860
+        },
+        {
+         "hits": 4,
+         "winners": 44,
+         "perWinner": 125337,
+         "pool": 5514840
+        },
+        {
+         "hits": 3,
+         "winners": 1165,
+         "perWinner": 4497,
+         "pool": 5239098
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1468.pdf"
+     }
+    },
+    {
+     "sorteo": 1467,
+     "date": "2026-10-24",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        7,
+        8,
+        12,
+        17,
+        36
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 0,
+         "perWinner": 0,
+         "pool": 193925340
+        },
+        {
+         "hits": 4,
+         "winners": 22,
+         "perWinner": 241961,
+         "pool": 5323140
+        },
+        {
+         "hits": 3,
+         "winners": 907,
+         "perWinner": 5576,
+         "pool": 5056983
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1467.pdf"
+     }
+    },
+    {
+     "sorteo": 1466,
+     "date": "2026-10-17",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        2,
+        4,
+        19,
+        32,
+        35
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 0,
+         "perWinner": 0,
+         "pool": 177955920
+        },
+        {
+         "hits": 4,
+         "winners": 16,
+         "perWinner": 320884,
+         "pool": 5134140
+        },
+        {
+         "hits": 3,
+         "winners": 624,
+         "perWinner": 7816,
+         "pool": 4877433
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1466.pdf"
+     }
+    }
+   ]
+  },
+  "telekino": {
+   "draws": [
+    {
+     "sorteo": 2456,
+     "date": "2026-11-29",
+     "expires": "2026-12-22",
+     "parts": {
+      "telekino": {
+       "numbers": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        12,
+        13,
+        14,
+        15,
+        19,
+        21,
+        23,
+        24,
+        25
+       ],
+       "prizes": [
+        {
+         "hits": 15,
+         "winners": 1,
+         "perWinner": 1838447559,
+         "pool": null
+        },
+        {
+         "hits": 14,
+         "winners": 24,
+         "perWinner": 601400,
+         "pool": null
+        },
+        {
+         "hits": 13,
+         "winners": 698,
+         "perWinner": 62418,
+         "pool": null
+        },
+        {
+         "hits": 12,
+         "winners": 7907,
+         "perWinner": 18896,
+         "pool": null
+        }
+       ]
+      },
+      "rekino": {
+       "numbers": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22
+       ],
+       "prizes": [
+        {
+         "hits": 14,
+         "winners": 24,
+         "perWinner": 222740,
+         "pool": null
+        }
+       ]
+      }
+     },
+     "cartonPrizes": {
+      "amount": 3000000,
+      "cartones": [
+       112788,
+       362017,
+       621552,
+       705137,
+       825643
+      ]
+     },
+     "next": {
+      "sorteo": 2457,
+      "date": "2026-12-06"
+     },
+     "source": {
+      "name": "Telekino (oficial)",
+      "url": "https://www.telekino.com.ar/Resultados",
+      "pdf": null
+     }
+    }
+   ]
+  }
+ }
+}

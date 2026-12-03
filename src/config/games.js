@@ -1,51 +1,33 @@
-// Catálogo de juegos: TODAS las reglas viven acá, no en el código ni en la UI.
-// Para sumar un juego nuevo (ej. Quini 6) se agrega una entrada; el comparador no cambia.
+// Catálogo de juegos: reglas de cada uno. Los premios y montos reales salen de los
+// resultados oficiales (public/data/results.json); acá queda lo que no cambia por sorteo.
 //
-// Cada juego:
-//   pick:   cuántos números tiene un cartón y su rango (min..max inclusive).
-//   draws:  sorteos/modalidades que se controlan con ESE mismo cartón.
-//     drawSize:    cuántos números salen en ese sorteo.
-//     prizeHits:   cantidades de aciertos que cobran premio seguro.
-//     maybeHits:   aciertos que cobran solo según el resultado general (se marcan "posible premio").
-//     maybeNote:   explicación para el usuario de cuándo cobra un "posible premio".
-//
-// Fuentes consultadas (2026-12): reglamentos y resultados publicados de Lotería de la Ciudad
-// (Loto 5 Plus) e IPLyC Buenos Aires (Telekino/Rekino). Verificar ante cambios de reglamento.
+//   pick:   cuántos números tiene una jugada y su rango.
+//   parts:  sorteos que se controlan con la misma jugada (Telekino → Telekino + Rekino).
+//     prizeHits: aciertos que cobran según el reglamento (respaldo si falta la tabla oficial).
+//   carton: true si el cartón tiene número propio que puede salir premiado.
+//   accent: color del juego en la interfaz.
 
 export const GAMES = [
   {
     id: "loto5plus",
     name: "Loto 5 Plus",
+    schedule: "Sábados 22:30",
+    accent: "#ffd60a",
     pick: { count: 5, min: 0, max: 36 },
-    draws: [
-      {
-        id: "loto5plus",
-        name: "Loto 5 Plus",
-        drawSize: 5,
-        prizeHits: [5, 4, 3],
-      },
-    ],
+    parts: [{ id: "loto5plus", name: "Loto 5 Plus", prizeHits: [5, 4, 3] }],
+    carton: false,
   },
   {
     id: "telekino",
     name: "Telekino",
+    schedule: "Domingos 16:30",
+    accent: "#3ce8a0",
     pick: { count: 15, min: 1, max: 25 },
-    draws: [
-      {
-        id: "telekino",
-        name: "Telekino",
-        drawSize: 15,
-        prizeHits: [15, 14, 13, 12, 11],
-      },
-      {
-        id: "rekino",
-        name: "Rekino",
-        drawSize: 15,
-        prizeHits: [15],
-        maybeHits: [14],
-        maybeNote: "Con 14 cobra solo si nadie acertó 15 en el Rekino.",
-      },
+    parts: [
+      { id: "telekino", name: "Telekino", prizeHits: [15, 14, 13, 12] },
+      { id: "rekino", name: "Rekino", prizeHits: [15, 14] },
     ],
+    carton: true,
   },
 ];
 
