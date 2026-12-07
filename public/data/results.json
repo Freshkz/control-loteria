@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T07:49:15+00:00",
+ "updatedAt": "2026-12-07T00:23:39+00:00",
  "games": {
   "loto5plus": {
    "draws": [
@@ -327,6 +327,104 @@
   },
   "telekino": {
    "draws": [
+    {
+     "sorteo": 2457,
+     "date": "2026-12-06",
+     "expires": "2026-12-30",
+     "parts": {
+      "telekino": {
+       "numbers": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        15,
+        17,
+        20,
+        21,
+        24,
+        25
+       ],
+       "prizes": [
+        {
+         "hits": 15,
+         "winners": 0,
+         "perWinner": 0,
+         "pool": null
+        },
+        {
+         "hits": 14,
+         "winners": 24,
+         "perWinner": 722257,
+         "pool": null
+        },
+        {
+         "hits": 13,
+         "winners": 597,
+         "perWinner": 87644,
+         "pool": null
+        },
+        {
+         "hits": 12,
+         "winners": 7061,
+         "perWinner": 25412,
+         "pool": null
+        }
+       ]
+      },
+      "rekino": {
+       "numbers": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        14,
+        16,
+        20,
+        21,
+        23,
+        24,
+        25
+       ],
+       "prizes": [
+        {
+         "hits": 14,
+         "winners": 21,
+         "perWinner": 305717,
+         "pool": null
+        }
+       ]
+      }
+     },
+     "cartonPrizes": {
+      "amount": 4000000,
+      "cartones": [
+       114509,
+       212229,
+       468279,
+       717755,
+       768533
+      ]
+     },
+     "next": {
+      "sorteo": 2458,
+      "date": "2026-12-13"
+     },
+     "source": {
+      "name": "Telekino (oficial)",
+      "url": "https://www.telekino.com.ar/Resultados",
+      "pdf": null
+     }
+    },
     {
      "sorteo": 2456,
      "date": "2026-11-29",
