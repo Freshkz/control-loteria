@@ -1,8 +1,48 @@
 {
- "updatedAt": "2026-12-07T00:23:39+00:00",
+ "updatedAt": "2026-12-13T09:10:36+00:00",
  "games": {
   "loto5plus": {
    "draws": [
+    {
+     "sorteo": 1474,
+     "date": "2026-12-12",
+     "parts": {
+      "loto5plus": {
+       "numbers": [
+        0,
+        1,
+        7,
+        9,
+        21
+       ],
+       "prizes": [
+        {
+         "hits": 5,
+         "winners": 1,
+         "perWinner": 50000000,
+         "pool": 50000000
+        },
+        {
+         "hits": 4,
+         "winners": 15,
+         "perWinner": 323561,
+         "pool": 4853412
+        },
+        {
+         "hits": 3,
+         "winners": 530,
+         "perWinner": 8700,
+         "pool": 4610741
+        }
+       ]
+      }
+     },
+     "source": {
+      "name": "Lotería de la Ciudad",
+      "url": "https://loto5.loteriadelaciudad.gob.ar/",
+      "pdf": "https://loto5.loteriadelaciudad.gob.ar/export/descargaExtracto.php?sorteo=1474.pdf"
+     }
+    },
     {
      "sorteo": 1473,
      "date": "2026-12-05",
